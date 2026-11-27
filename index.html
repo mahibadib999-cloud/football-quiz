@@ -1,0 +1,1837 @@
+<!doctype html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Football Master Quiz</title>
+  <meta name="description" content="Test your football knowledge across Easy, World Cup Legend, and Impossible trivia rounds with a 15-second shot clock and live scoring." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-canvas: #070B0E;
+      --bg-banner: #090D12;
+      --bg-surface: #0D131A;
+      --bg-card: #10161D;
+      --bg-option: #121922;
+      --border-subtle: rgba(255, 255, 255, 0.1);
+      --border-faint: rgba(255, 255, 255, 0.06);
+      --text-primary: #F1F5F9;
+      --text-secondary: #CBD5E1;
+      --text-muted: #94A3B8;
+      --text-dim: #64748B;
+      --emerald: #10B981;
+      --emerald-light: #34D399;
+      --amber: #F59E0B;
+      --amber-light: #FBBF24;
+      --rose: #F43F5E;
+      --rose-light: #FB7185;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+
+    .font-display {
+      font-family: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+    }
+
+    .font-mono-tabular {
+      font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+      cursor: pointer;
+    }
+
+    button:focus-visible {
+      outline: 2px solid var(--emerald-light);
+      outline-offset: 2px;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    /* Banner Areas */
+    .banner-slot {
+      width: 100%;
+      background-color: var(--bg-banner);
+    }
+
+    .banner-slot--top {
+      border-bottom: 1px solid var(--border-faint);
+    }
+
+    .banner-slot--bottom {
+      border-top: 1px solid var(--border-faint);
+    }
+
+    .banner-slot__inner {
+      max-width: 72rem;
+      margin: 0 auto;
+      min-height: 60px;
+      padding: 0.5rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .banner-slot__box {
+      width: 100%;
+      max-width: 728px;
+      height: 44px;
+      border-radius: 0.5rem;
+      border: 1px dashed rgba(255, 255, 255, 0.08);
+      background: rgba(255, 255, 255, 0.015);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 1rem;
+    }
+
+    .banner-slot__label {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      color: #475569;
+      user-select: none;
+    }
+
+    /* Header */
+    .app-header {
+      width: 100%;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(7, 11, 14, 0.9);
+      backdrop-filter: blur(12px);
+    }
+
+    .app-header__inner {
+      max-width: 64rem;
+      margin: 0 auto;
+      height: 3.5rem;
+      padding: 0 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand-btn {
+      font-family: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #fff;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: color 150ms ease;
+    }
+
+    .brand-btn:hover {
+      color: var(--emerald-light);
+    }
+
+    .header-nav {
+      display: none;
+      align-items: center;
+      gap: 1.5rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .header-nav button {
+      white-space: nowrap;
+      transition: color 150ms ease;
+    }
+
+    .header-nav button:hover {
+      color: #fff;
+    }
+
+    .header-nav button.is-active-white { color: #fff; }
+    .header-nav button.is-active-emerald { color: var(--emerald-light); }
+    .header-nav button.is-active-amber { color: var(--amber-light); }
+    .header-nav button.is-active-rose { color: var(--rose-light); }
+
+    .mute-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-height: 40px;
+      padding: 0.375rem 0.75rem;
+      border-radius: 0.5rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: #E2E8F0;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: border-color 150ms ease, color 150ms ease;
+    }
+
+    .mute-btn:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    /* Main Container */
+    main {
+      flex: 1;
+    }
+
+    .container {
+      max-width: 64rem;
+      margin: 0 auto;
+      padding: 1.5rem 1rem;
+    }
+
+    /* Start Screen */
+    .hero-card {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background:
+        radial-gradient(ellipse at 50% 0%, rgba(16, 185, 129, 0.22), transparent 62%),
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.06), transparent 40%),
+        radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.06), transparent 40%),
+        linear-gradient(180deg, #101A23 0%, #0D131A 100%);
+      min-height: 240px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 1.5rem;
+    }
+
+    .hero-pitch-lines {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.14;
+      background-image:
+        radial-gradient(circle at 50% 88%, transparent 58px, rgba(16, 185, 129, 0.6) 59px, rgba(16, 185, 129, 0.6) 60px, transparent 61px),
+        linear-gradient(to top, rgba(16, 185, 129, 0.5) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 36px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.35rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: rgba(110, 231, 183, 0.92);
+    }
+
+    .hero-meta .sep {
+      color: var(--text-dim);
+    }
+
+    .hero-title {
+      font-family: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+      margin-top: 0.75rem;
+      font-size: 2.5rem;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: #fff;
+      text-wrap: balance;
+    }
+
+    .hero-desc {
+      margin-top: 0.75rem;
+      max-width: 36rem;
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
+    .section-head {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .section-head h2 {
+      font-family: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .section-head p {
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .difficulty-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    .diff-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 168px;
+      padding: 1.25rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      text-align: left;
+      transition: all 150ms ease;
+    }
+
+    .diff-card:hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: #141C25;
+    }
+
+    .diff-card.selected-easy {
+      border-color: var(--emerald);
+      background: rgba(6, 78, 59, 0.25);
+      box-shadow: 0 0 0 1px rgba(16, 185, 129, 0.4);
+    }
+
+    .diff-card.selected-legend {
+      border-color: var(--amber);
+      background: rgba(120, 53, 15, 0.2);
+      box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.4);
+    }
+
+    .diff-card.selected-impossible {
+      border-color: var(--rose);
+      background: rgba(136, 19, 55, 0.2);
+      box-shadow: 0 0 0 1px rgba(244, 63, 94, 0.4);
+    }
+
+    .diff-card__top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .diff-card__title-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+    }
+
+    .diff-card__title {
+      font-family: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .diff-card__selected {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--emerald-light);
+    }
+
+    .diff-card__sub {
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .diff-card__desc {
+      margin-top: 0.75rem;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .diff-card__foot {
+      margin-top: 1.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    .launch-bar {
+      margin-top: 2rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .launch-bar__title {
+      font-size: 0.9375rem;
+      font-weight: 600;
+      color: #fff;
+    }
+
+    .launch-bar__sub {
+      margin-top: 0.25rem;
+      font-size: 0.8125rem;
+      color: var(--text-muted);
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.625rem;
+      min-height: 48px;
+      padding: 0.75rem 1.75rem;
+      border-radius: 0.75rem;
+      background: var(--emerald);
+      color: #020617;
+      font-size: 0.875rem;
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.25);
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .btn-primary:hover {
+      background: var(--emerald-light);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: var(--bg-option);
+      color: #fff;
+      font-size: 0.875rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 150ms ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: rgba(255, 255, 255, 0.3);
+      background: #18222E;
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-height: 48px;
+      padding: 0.75rem 1.25rem;
+      border-radius: 0.75rem;
+      color: var(--text-secondary);
+      font-size: 0.875rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: background-color 150ms ease, color 150ms ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.05);
+      color: #fff;
+    }
+
+    /* Quiz Arena */
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 0.875rem 1rem;
+    }
+
+    .hud-metrics {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.5rem;
+    }
+
+    .hud-label {
+      display: block;
+      font-size: 0.6875rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .hud-val {
+      font-size: 1.125rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .hud-divider {
+      display: none;
+      width: 1px;
+      height: 1.75rem;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .timer-wrap {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .timer-ring-box {
+      position: relative;
+      width: 56px;
+      height: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .timer-ring-box svg {
+      width: 56px;
+      height: 56px;
+      transform: rotate(-90deg);
+    }
+
+    .timer-seconds {
+      position: absolute;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .timer-meta {
+      display: none;
+      flex-direction: column;
+    }
+
+    .progress-strip {
+      margin-top: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+    }
+
+    .progress-seg {
+      height: 6px;
+      flex: 1;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.1);
+      transition: background-color 200ms ease;
+    }
+
+    .progress-seg.correct { background: var(--emerald); }
+    .progress-seg.wrong { background: var(--rose); }
+    .progress-seg.current { background: #E2E8F0; }
+
+    .arena-grid {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+    }
+
+    .question-card {
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 1.25rem;
+    }
+
+    .question-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .question-title {
+      margin-top: 0.75rem;
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.4;
+      color: #fff;
+      text-wrap: balance;
+    }
+
+    .linear-timer {
+      margin-top: 1.25rem;
+      height: 4px;
+      width: 100%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+    }
+
+    .linear-timer__bar {
+      height: 100%;
+      width: 100%;
+      transform-origin: left;
+      transition: transform 300ms linear, background-color 200ms ease;
+    }
+
+    .options-list {
+      margin-top: 1.5rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 56px;
+      width: 100%;
+      padding: 0.875rem 1rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-option);
+      color: var(--text-primary);
+      text-align: left;
+      transition: all 150ms ease;
+    }
+
+    .option-btn:not(:disabled):hover {
+      border-color: rgba(255, 255, 255, 0.25);
+      background: #17202B;
+    }
+
+    .option-btn.is-correct {
+      border-color: rgba(16, 185, 129, 0.85);
+      background: rgba(6, 78, 59, 0.35);
+      color: #fff;
+    }
+
+    .option-btn.is-wrong {
+      border-color: rgba(244, 63, 94, 0.85);
+      background: rgba(136, 19, 55, 0.35);
+      color: #FFE4E6;
+    }
+
+    .option-btn.is-dimmed {
+      border-color: var(--border-faint);
+      background: #0B1016;
+      color: var(--text-dim);
+    }
+
+    .option-btn__left {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+      min-width: 0;
+    }
+
+    .option-key {
+      width: 32px;
+      height: 32px;
+      border-radius: 0.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .option-btn.is-correct .option-key {
+      border-color: var(--emerald-light);
+      background: var(--emerald);
+      color: #020617;
+    }
+
+    .option-btn.is-wrong .option-key {
+      border-color: var(--rose-light);
+      background: var(--rose);
+      color: #fff;
+    }
+
+    .option-btn.is-dimmed .option-key {
+      border-color: var(--border-subtle);
+      background: transparent;
+      color: #475569;
+    }
+
+    .option-text {
+      font-size: 0.9375rem;
+      font-weight: 500;
+    }
+
+    .option-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .feedback-box {
+      margin-top: 1.5rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-option);
+      padding: 1.125rem;
+    }
+
+    .feedback-box__head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .feedback-box__fact {
+      margin-top: 0.5rem;
+      font-size: 0.875rem;
+      line-height: 1.55;
+      color: var(--text-secondary);
+    }
+
+    .feedback-box__actions {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .sidebar-card {
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 1.25rem;
+      height: fit-content;
+    }
+
+    .sidebar-card h3 {
+      font-family: "Barlow Condensed", ui-sans-serif, system-ui, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .sidebar-list {
+      margin-top: 1rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .sidebar-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    /* Results Screen */
+    .results-card {
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      padding: 1.5rem;
+    }
+
+    .results-top {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .results-score-box {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-option);
+      padding: 1.25rem 1.5rem;
+      width: fit-content;
+    }
+
+    .stats-grid {
+      margin-top: 2rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+    }
+
+    .actions-row {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .breakdown-list {
+      margin-top: 1rem;
+      border-radius: 1rem;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+    }
+
+    .breakdown-item {
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .breakdown-item + .breakdown-item {
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    /* Color Helpers */
+    .text-emerald { color: var(--emerald-light); }
+    .text-amber { color: var(--amber-light); }
+    .text-rose { color: var(--rose-light); }
+    .text-muted { color: var(--text-muted); }
+    .text-dim { color: var(--text-dim); }
+
+    /* Responsive Breakpoints */
+    @media (min-width: 640px) {
+      .banner-slot__inner { min-height: 72px; }
+      .banner-slot__box { height: 56px; }
+      .app-header__inner { padding: 0 1.5rem; }
+      .header-nav { display: flex; }
+      .container { padding: 2.25rem 1.5rem; }
+      .hero-card { min-height: 280px; padding: 2.5rem; }
+      .hero-title { font-size: 3.25rem; }
+      .section-head {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: space-between;
+      }
+      .launch-bar {
+        flex-direction: row;
+        align-items: center;
+        padding: 1.5rem;
+      }
+      .hud-bar { padding: 1rem 1.5rem; }
+      .hud-divider { display: block; }
+      .timer-meta { display: flex; }
+      .question-card { padding: 2rem; }
+      .question-title { font-size: 1.5rem; }
+      .results-card { padding: 2.5rem; }
+      .stats-grid { grid-template-columns: repeat(4, 1fr); }
+      .actions-row { flex-direction: row; align-items: center; }
+      .actions-row .btn-ghost { margin-left: auto; }
+    }
+
+    @media (min-width: 768px) {
+      .difficulty-grid { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (min-width: 1024px) {
+      .arena-grid { grid-template-columns: 8fr 4fr; }
+      .results-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Reserved Top Banner Area -->
+  <aside id="top-banner-area" class="banner-slot banner-slot--top" aria-label="Top banner area">
+    <div class="banner-slot__inner">
+      <div class="banner-slot__box">
+        <span class="banner-slot__label">Top Banner Space</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- App Header -->
+  <header class="app-header">
+    <div class="app-header__inner">
+      <button type="button" id="brand-home-btn" class="brand-btn">Football Master Quiz</button>
+
+      <nav class="header-nav" aria-label="Primary navigation">
+        <button type="button" data-nav="lobby" class="is-active-white">Lobby</button>
+        <button type="button" data-nav="easy">Easy</button>
+        <button type="button" data-nav="legend">World Cup Legend</button>
+        <button type="button" data-nav="impossible">Impossible</button>
+      </nav>
+
+      <button type="button" id="mute-toggle-btn" class="mute-btn" aria-label="Toggle sound effects">
+        <span id="mute-icon"></span>
+        <span id="mute-label">Sound On</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Stage -->
+  <main id="app-stage"></main>
+
+  <!-- Reserved Bottom Banner Area -->
+  <aside id="bottom-banner-area" class="banner-slot banner-slot--bottom" aria-label="Bottom banner area">
+    <div class="banner-slot__inner">
+      <div class="banner-slot__box">
+        <span class="banner-slot__label">Bottom Banner Space</span>
+      </div>
+    </div>
+  </aside>
+
+  <script>
+    (() => {
+      const QUESTION_DURATION = 15;
+      const QUESTIONS_PER_ROUND = 10;
+      const HIGH_SCORES_KEY = 'fmq_high_scores_v1';
+      const MUTED_KEY = 'fmq_muted';
+      const OPTION_LETTERS = ['A', 'B', 'C', 'D'];
+
+      const DIFFICULTY_CONFIGS = {
+        easy: {
+          id: 'easy',
+          label: 'Easy',
+          subtitle: 'Club & Star Basics',
+          description: 'Famous trophies, iconic clubs, and modern superstars every fan should know.',
+          basePoints: 100,
+          speedBonusMultiplier: 4,
+        },
+        legend: {
+          id: 'legend',
+          label: 'World Cup Legend',
+          subtitle: 'Tournament Heritage',
+          description: 'Golden Boots, unforgettable finals, and defining World Cup moments since 1930.',
+          basePoints: 150,
+          speedBonusMultiplier: 6,
+        },
+        impossible: {
+          id: 'impossible',
+          label: 'Impossible',
+          subtitle: 'Deep Football Lore',
+          description: 'Obscure records, forgotten finalists, and tactical milestones for true encyclopedias.',
+          basePoints: 200,
+          speedBonusMultiplier: 8,
+        },
+      };
+
+      const QUESTION_BANK = [
+        // EASY (15)
+        { id: 'e-1', difficulty: 'easy', category: 'World Cup · 2022', question: 'Which country won the 2022 FIFA Men’s World Cup in Qatar?', options: ['Argentina', 'France', 'Croatia', 'Brazil'], correctIndex: 0, fact: 'Argentina defeated France 4–2 on penalties after an unforgettable 3–3 draw.' },
+        { id: 'e-2', difficulty: 'easy', category: 'Individual Honors', question: 'Which player has won the most Ballon d’Or awards in football history?', options: ['Cristiano Ronaldo', 'Lionel Messi', 'Michel Platini', 'Johan Cruyff'], correctIndex: 1, fact: 'Lionel Messi holds the all-time record with eight Ballon d’Or trophies.' },
+        { id: 'e-3', difficulty: 'easy', category: 'Laws of the Game', question: 'How many players from one team are on the pitch at kickoff in a standard match?', options: ['9', '10', '11', '12'], correctIndex: 2, fact: 'Each side fields 11 players, including one designated goalkeeper.' },
+        { id: 'e-4', difficulty: 'easy', category: 'Premier League', question: 'Which English club is famously nicknamed the "Red Devils"?', options: ['Liverpool', 'Arsenal', 'Manchester United', 'Nottingham Forest'], correctIndex: 2, fact: 'Sir Matt Busby adopted the Red Devils nickname for Manchester United in the 1960s.' },
+        { id: 'e-5', difficulty: 'easy', category: 'World Cup History', question: 'Which nation has won the most FIFA Men’s World Cup titles?', options: ['Germany', 'Italy', 'Argentina', 'Brazil'], correctIndex: 3, fact: 'Brazil has lifted the trophy five times: 1958, 1962, 1970, 1994, and 2002.' },
+        { id: 'e-6', difficulty: 'easy', category: 'La Liga', question: 'What is the name of FC Barcelona’s iconic home stadium?', options: ['Santiago Bernabéu', 'Camp Nou', 'Mestalla', 'San Mamés'], correctIndex: 1, fact: 'Camp Nou opened in 1957 and is the largest stadium in Europe by seating capacity.' },
+        { id: 'e-7', difficulty: 'easy', category: 'Laws of the Game', question: 'What color card does a referee show to immediately send a player off the pitch?', options: ['Yellow card', 'Blue card', 'Red card', 'Black card'], correctIndex: 2, fact: 'Yellow and red penalty cards were first introduced at the 1970 World Cup.' },
+        { id: 'e-8', difficulty: 'easy', category: 'Laws of the Game', question: 'How long is a standard football match before added stoppage time or extra time?', options: ['80 minutes', '90 minutes', '100 minutes', '120 minutes'], correctIndex: 1, fact: 'A regulation match consists of two 45-minute halves plus referee-added stoppage time.' },
+        { id: 'e-9', difficulty: 'easy', category: 'Football Icons', question: 'Which Brazilian legend was known as "O Rei" and won three World Cups?', options: ['Pelé', 'Garrincha', 'Zico', 'Romário'], correctIndex: 0, fact: 'Pelé remains the only player in history to win three FIFA World Cup medals (1958, 1962, 1970).' },
+        { id: 'e-10', difficulty: 'easy', category: 'UEFA Champions League', question: 'Which club won the 2023–24 UEFA Champions League final at Wembley?', options: ['Manchester City', 'Real Madrid', 'Borussia Dortmund', 'Bayern Munich'], correctIndex: 1, fact: 'Real Madrid beat Borussia Dortmund 2–0 to claim their record-extending 15th European Cup.' },
+        { id: 'e-11', difficulty: 'easy', category: 'International Records', question: 'Who is the all-time top goalscorer in men’s international football?', options: ['Ali Daei', 'Lionel Messi', 'Cristiano Ronaldo', 'Ferenc Puskás'], correctIndex: 2, fact: 'Cristiano Ronaldo surpassed Ali Daei’s longstanding record of 109 international goals in 2021.' },
+        { id: 'e-12', difficulty: 'easy', category: 'Premier League · 2003–04', question: 'Which English club went an entire 38-game Premier League season unbeaten as "The Invincibles"?', options: ['Chelsea', 'Manchester United', 'Arsenal', 'Liverpool'], correctIndex: 2, fact: 'Arsène Wenger’s Arsenal finished 2003–04 with 26 wins, 12 draws, and zero losses.' },
+        { id: 'e-13', difficulty: 'easy', category: 'Serie A', question: 'Which Italian city is home to both AC Milan and Inter Milan?', options: ['Turin', 'Rome', 'Naples', 'Milan'], correctIndex: 3, fact: 'Both Milan giants share the historic San Siro stadium for their home matches.' },
+        { id: 'e-14', difficulty: 'easy', category: 'Football Terminology', question: 'How many goals must a single player score in one match to record a hat-trick?', options: ['2', '3', '4', '5'], correctIndex: 1, fact: 'Scoring three goals in one match earns the player the match ball as a traditional keepsake.' },
+        { id: 'e-15', difficulty: 'easy', category: 'World Cup · 2018', question: 'Which country hosted the 2018 FIFA Men’s World Cup?', options: ['Germany', 'South Africa', 'Russia', 'Qatar'], correctIndex: 2, fact: 'France lifted their second World Cup trophy in Moscow at the 2018 tournament.' },
+
+        // WORLD CUP LEGEND (15)
+        { id: 'l-1', difficulty: 'legend', category: 'World Cup · 1986', question: 'Who scored both the "Hand of God" and the "Goal of the Century" in the same 1986 quarter-final?', options: ['Jorge Valdano', 'Diego Maradona', 'Gary Lineker', 'Michel Platini'], correctIndex: 1, fact: 'Diego Maradona scored both iconic goals within four minutes against England in Mexico City.' },
+        { id: 'l-2', difficulty: 'legend', category: 'World Cup · 2022', question: 'Who won the Golden Boot at the 2022 FIFA World Cup with 8 goals?', options: ['Lionel Messi', 'Julián Álvarez', 'Kylian Mbappé', 'Olivier Giroud'], correctIndex: 2, fact: 'Kylian Mbappé capped his 8-goal tournament with a hat-trick in the final against Argentina.' },
+        { id: 'l-3', difficulty: 'legend', category: 'All-Time Scoring', question: 'Who holds the all-time record for most goals scored across men’s FIFA World Cup tournaments?', options: ['Ronaldo Nazário', 'Gerd Müller', 'Miroslav Klose', 'Pelé'], correctIndex: 2, fact: 'Miroslav Klose scored 16 World Cup goals across four tournaments from 2002 to 2014.' },
+        { id: 'l-4', difficulty: 'legend', category: 'World Cup · 2014', question: 'Which nation stunned hosts Brazil 7–1 in the 2014 World Cup semi-final?', options: ['Netherlands', 'Argentina', 'Germany', 'Spain'], correctIndex: 2, fact: 'Germany led 5–0 inside 29 minutes in Belo Horizonte on their way to lifting the trophy.' },
+        { id: 'l-5', difficulty: 'legend', category: 'World Cup · 2022', question: 'Which country became the first African nation ever to reach a FIFA Men’s World Cup semi-final?', options: ['Cameroon', 'Senegal', 'Ghana', 'Morocco'], correctIndex: 3, fact: 'Morocco eliminated Spain and Portugal on their historic run to the 2022 semi-finals.' },
+        { id: 'l-6', difficulty: 'legend', category: 'World Cup · 1930', question: 'Which country won the inaugural FIFA World Cup tournament in 1930?', options: ['Argentina', 'Uruguay', 'Italy', 'Brazil'], correctIndex: 1, fact: 'Hosts Uruguay beat neighbors Argentina 4–2 in front of 68,000 fans in Montevideo.' },
+        { id: 'l-7', difficulty: 'legend', category: 'World Cup · 2010', question: 'Who scored Spain’s extra-time winning goal in the 2010 World Cup final?', options: ['David Villa', 'Xavi Hernández', 'Fernando Torres', 'Andrés Iniesta'], correctIndex: 3, fact: 'Andrés Iniesta struck in the 116th minute in Johannesburg to secure Spain’s first World Cup.' },
+        { id: 'l-8', difficulty: 'legend', category: 'World Cup · 2006', question: 'Which Italian defender captained Italy to the 2006 World Cup and won the Ballon d’Or that year?', options: ['Alessandro Nesta', 'Paolo Maldini', 'Fabio Cannavaro', 'Marco Materazzi'], correctIndex: 2, fact: 'Fabio Cannavaro was the first defender since Matthias Sammer to win the Ballon d’Or.' },
+        { id: 'l-9', difficulty: 'legend', category: 'Single Tournament Record', question: 'Who holds the record for the most goals scored in a single World Cup tournament (13 goals in 1958)?', options: ['Just Fontaine', 'Sándor Kocsis', 'Eusébio', 'Gerd Müller'], correctIndex: 0, fact: 'France’s Just Fontaine netted 13 times in just six matches at Sweden 1958.' },
+        { id: 'l-10', difficulty: 'legend', category: 'World Cup · 1966', question: 'Which two teams contested the 1966 FIFA World Cup final at Wembley Stadium?', options: ['England and Italy', 'England and West Germany', 'Brazil and England', 'West Germany and Portugal'], correctIndex: 1, fact: 'Geoff Hurst scored a famous hat-trick as England won 4–2 after extra time.' },
+        { id: 'l-11', difficulty: 'legend', category: 'World Cup · 1998', question: 'Which French midfielder scored two headers in the 1998 World Cup final against Brazil?', options: ['Didier Deschamps', 'Youri Djorkaeff', 'Zinedine Zidane', 'Patrick Vieira'], correctIndex: 2, fact: 'Zinedine Zidane’s first-half brace powered France to a 3–0 victory in Paris.' },
+        { id: 'l-12', difficulty: 'legend', category: 'World Cup · 2006', question: 'Who converted the decisive fifth penalty for Italy in the 2006 World Cup final shootout?', options: ['Andrea Pirlo', 'Alessandro Del Piero', 'Fabio Grosso', 'Francesco Totti'], correctIndex: 2, fact: 'Left-back Fabio Grosso also scored Italy’s 119th-minute semi-final opener against Germany.' },
+        { id: 'l-13', difficulty: 'legend', category: 'World Cup · 2002', question: 'Which co-host reached the semi-finals of the 2002 FIFA World Cup?', options: ['Japan', 'South Korea', 'China', 'Turkey'], correctIndex: 1, fact: 'Coached by Guus Hiddink, South Korea defeated Italy and Spain before falling to Germany.' },
+        { id: 'l-14', difficulty: 'legend', category: 'World Cup · 2018', question: 'Which player won the Golden Ball as the best player of the 2018 World Cup?', options: ['Antoine Griezmann', 'Eden Hazard', 'Luka Modrić', 'Kylian Mbappé'], correctIndex: 2, fact: 'Luka Modrić led Croatia to their first-ever World Cup final and won the Ballon d’Or later that year.' },
+        { id: 'l-15', difficulty: 'legend', category: 'World Cup · 2002', question: 'Which striker scored 8 goals—including both goals in the final—to win the 2002 Golden Boot?', options: ['Rivaldo', 'Ronaldo Nazário', 'Miroslav Klose', 'Ronaldinho'], correctIndex: 1, fact: 'Ronaldo Nazário bounced back from major knee injuries to fire Brazil to their fifth crown.' },
+
+        // IMPOSSIBLE (15)
+        { id: 'i-1', difficulty: 'impossible', category: 'Ballon d’Or · 1963', question: 'Who remains the only goalkeeper ever to win the Ballon d’Or?', options: ['Dino Zoff', 'Gordon Banks', 'Lev Yashin', 'Sepp Maier'], correctIndex: 2, fact: 'Soviet icon Lev Yashin, nicknamed the "Black Spider", won the prestigious award in 1963.' },
+        { id: 'i-2', difficulty: 'impossible', category: 'European Cup · 1956', question: 'Which club lost 4–3 to Real Madrid in the inaugural 1956 European Cup final?', options: ['AC Milan', 'Stade de Reims', 'Benfica', 'Honvéd'], correctIndex: 1, fact: 'Stade de Reims led 2–0 inside ten minutes in Paris before Real Madrid mounted a comeback.' },
+        { id: 'i-3', difficulty: 'impossible', category: 'World Cup Records', question: 'Who scored the fastest goal in FIFA Men’s World Cup history (10.89 seconds in 2002)?', options: ['Václav Mašek', 'Hakan Şükür', 'Clint Dempsey', 'Bryan Robson'], correctIndex: 1, fact: 'Turkey’s Hakan Şükür scored straight from South Korea’s kickoff in the 2002 third-place playoff.' },
+        { id: 'i-4', difficulty: 'impossible', category: 'Managerial Milestones', question: 'Who was the first manager to win the European Cup with two different clubs (Feyenoord and Hamburg)?', options: ['Béla Guttmann', 'Ernst Happel', 'Ottmar Hitzfeld', 'Nereo Rocco'], correctIndex: 1, fact: 'Austrian tactician Ernst Happel won the European Cup in 1970 with Feyenoord and 1983 with HSV.' },
+        { id: 'i-5', difficulty: 'impossible', category: 'World Cup · 2010', question: 'Which country was the only undefeated team at the 2010 World Cup despite exiting in the group stage?', options: ['Switzerland', 'New Zealand', 'Slovakia', 'Ivory Coast'], correctIndex: 1, fact: 'New Zealand drew all three Group F matches against Slovakia, defending champions Italy, and Paraguay.' },
+        { id: 'i-6', difficulty: 'impossible', category: 'English & European History', question: 'Which club won the English First Division in 1978 before winning back-to-back European Cups in 1979 and 1980?', options: ['Aston Villa', 'Leeds United', 'Nottingham Forest', 'Derby County'], correctIndex: 2, fact: 'Brian Clough’s Nottingham Forest remain the only club with more European Cups (2) than league titles (1).' },
+        { id: 'i-7', difficulty: 'impossible', category: 'Premier League Records', question: 'Who scored the fastest hat-trick in Premier League history (2 minutes 56 seconds in 2015)?', options: ['Robbie Fowler', 'Sadio Mané', 'Jermain Defoe', 'Sergio Agüero'], correctIndex: 1, fact: 'Sadio Mané netted three times in under three minutes for Southampton against Aston Villa.' },
+        { id: 'i-8', difficulty: 'impossible', category: 'Ballon d’Or · 1995', question: 'Who is the only African player to win the Ballon d’Or?', options: ['Samuel Eto’o', 'Didier Drogba', 'George Weah', 'Mohamed Salah'], correctIndex: 2, fact: 'Liberian forward George Weah won the 1995 Ballon d’Or, the first year non-Europeans became eligible.' },
+        { id: 'i-9', difficulty: 'impossible', category: 'World Cup · 1950', question: 'Which Uruguayan winger scored the decisive 79th-minute winner in the 1950 "Maracanazo" against Brazil?', options: ['Juan Alberto Schiaffino', 'Alcides Ghiggia', 'Obdulio Varela', 'Óscar Míguez'], correctIndex: 1, fact: 'Alcides Ghiggia famously remarked that only three people silenced the Maracanã: Frank Sinatra, the Pope, and him.' },
+        { id: 'i-10', difficulty: 'impossible', category: 'Premier League Longevity', question: 'Which goalkeeper holds the Premier League record for most consecutive appearances (310 straight matches)?', options: ['David James', 'Brad Friedel', 'Petr Čech', 'Mark Schwarzer'], correctIndex: 1, fact: 'American keeper Brad Friedel played 310 consecutive league games across Blackburn, Aston Villa, and Spurs.' },
+        { id: 'i-11', difficulty: 'impossible', category: 'Transfer History', question: 'Which French club did Zinedine Zidane leave to join Juventus in 1996?', options: ['AS Cannes', 'Olympique de Marseille', 'Girondins de Bordeaux', 'AS Monaco'], correctIndex: 2, fact: 'Zidane reached the 1996 UEFA Cup final with Bordeaux before moving to Turin for £3.2 million.' },
+        { id: 'i-12', difficulty: 'impossible', category: 'Bundesliga · 1997–98', question: 'Which German club won the 1997–98 Bundesliga title immediately after being promoted from the 2. Bundesliga?', options: ['1. FC Kaiserslautern', 'VfB Stuttgart', 'TSV 1860 Munich', 'Werder Bremen'], correctIndex: 0, fact: 'Otto Rehhagel’s Kaiserslautern remain the only newly promoted side ever to win the Bundesliga.' },
+        { id: 'i-13', difficulty: 'impossible', category: 'UEFA Euro · 1992', question: 'Which nation won UEFA Euro 1992 after entering the tournament as a late replacement for Yugoslavia?', options: ['Sweden', 'Denmark', 'Czechoslovakia', 'Greece'], correctIndex: 1, fact: 'Denmark had originally failed to qualify, yet beat world champions Germany 2–0 in the final.' },
+        { id: 'i-14', difficulty: 'impossible', category: 'Champions League Records', question: 'Who is the only player to win the UEFA Champions League with three different clubs?', options: ['Cristiano Ronaldo', 'Clarence Seedorf', 'Toni Kroos', 'Samuel Eto’o'], correctIndex: 1, fact: 'Clarence Seedorf won the trophy with Ajax (1995), Real Madrid (1998), and AC Milan (2003, 2007).' },
+        { id: 'i-15', difficulty: 'impossible', category: 'European Cup · 1961–62', question: 'Which Portuguese club won back-to-back European Cups in 1961 and 1962 under manager Béla Guttmann?', options: ['FC Porto', 'Sporting CP', 'Benfica', 'Boavista'], correctIndex: 2, fact: 'Benfica defeated Barcelona 3–2 in 1961 and Real Madrid 5–3 in 1962.' },
+      ];
+
+      // Web Audio Sound Engine
+      const sound = {
+        ctx: null,
+        muted: false,
+        init() {
+          try { this.muted = localStorage.getItem(MUTED_KEY) === 'true'; } catch {}
+        },
+        getCtx() {
+          if (this.muted) return null;
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (!AudioCtx) return null;
+            this.ctx = new AudioCtx();
+          }
+          if (this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+          return this.ctx;
+        },
+        setMuted(val) {
+          this.muted = val;
+          try { localStorage.setItem(MUTED_KEY, String(val)); } catch {}
+        },
+        playCorrect() {
+          const ctx = this.getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [523.25, 659.25, 783.99].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.075);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.075);
+            gain.gain.exponentialRampToValueAtTime(0.16, now + idx * 0.075 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.075 + 0.24);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.075);
+            osc.stop(now + idx * 0.075 + 0.26);
+          });
+        },
+        playWrong() {
+          const ctx = this.getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          [220, 164.81].forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.11, now + idx * 0.12 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.12 + 0.22);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.24);
+          });
+        },
+        playTick() {
+          const ctx = this.getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(980, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.07, now + 0.01);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.07);
+        },
+        playStart() {
+          const ctx = this.getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(440, now);
+          osc.frequency.exponentialRampToValueAtTime(660, now + 0.12);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(0.11, now + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now);
+          osc.stop(now + 0.2);
+        },
+        playRoundComplete(strong) {
+          const ctx = this.getCtx();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const notes = strong ? [523.25, 659.25, 783.99, 1046.5] : [392.0, 440.0, 523.25];
+          notes.forEach((freq, idx) => {
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.14, now + idx * 0.09 + 0.02);
+            gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.35);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.38);
+          });
+        },
+      };
+
+      // SVG Icons
+      const ICONS = {
+        volumeOn: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>',
+        volumeOff: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="22" y1="9" x2="16" y2="15"/><line x1="16" y1="9" x2="22" y2="15"/></svg>',
+        easy: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>',
+        legend: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+        impossible: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FB7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="M12 8v4"/><path d="M12 16h.01"/></svg>',
+        play: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 20 12 6 21 6 3"/></svg>',
+        flame: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+        checkCircle: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>',
+        xCircle: '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FB7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m15 9-6 6"/><path d="m9 9 6 6"/></svg>',
+        arrowRight: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>',
+        trophyBig: '<svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>',
+        replay: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>',
+        share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+        check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+        sliders: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="21" y1="4" x2="14" y2="4"/><line x1="10" y1="4" x2="3" y2="4"/><line x1="21" y1="12" x2="12" y2="12"/><line x1="8" y1="12" x2="3" y2="12"/><line x1="21" y1="20" x2="16" y2="20"/><line x1="12" y1="20" x2="3" y2="20"/><line x1="14" y1="2" x2="14" y2="6"/><line x1="8" y1="10" x2="8" y2="14"/><line x1="16" y1="18" x2="16" y2="22"/></svg>',
+      };
+
+      // App State
+      const state = {
+        screen: 'TITLE_MENU', // 'TITLE_MENU' | 'PLAYING' | 'ROUND_SUMMARY'
+        difficulty: 'easy',
+        questions: [],
+        currentIndex: 0,
+        timeLeft: QUESTION_DURATION,
+        selectedOption: null,
+        timedOut: false,
+        isLocked: false,
+        score: 0,
+        streak: 0,
+        bestStreak: 0,
+        records: [],
+        timerId: null,
+        shareStatus: 'idle',
+        highScores: loadHighScores(),
+      };
+
+      function loadHighScores() {
+        try {
+          const raw = localStorage.getItem(HIGH_SCORES_KEY);
+          if (raw) {
+            const p = JSON.parse(raw);
+            return {
+              easy: typeof p.easy === 'number' ? p.easy : 0,
+              legend: typeof p.legend === 'number' ? p.legend : 0,
+              impossible: typeof p.impossible === 'number' ? p.impossible : 0,
+            };
+          }
+        } catch {}
+        return { easy: 0, legend: 0, impossible: 0 };
+      }
+
+      function saveHighScore(diff, score) {
+        if (score <= state.highScores[diff]) return;
+        state.highScores[diff] = score;
+        try { localStorage.setItem(HIGH_SCORES_KEY, JSON.stringify(state.highScores)); } catch {}
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [copy[i], copy[j]] = [copy[j], copy[i]];
+        }
+        return copy;
+      }
+
+      function buildRoundQuestions(diff) {
+        const pool = QUESTION_BANK.filter((q) => q.difficulty === diff);
+        return shuffleArray(pool).slice(0, QUESTIONS_PER_ROUND).map((q) => {
+          const mapped = q.options.map((text, idx) => ({ text, isCorrect: idx === q.correctIndex }));
+          const shuffledOpts = shuffleArray(mapped);
+          return {
+            id: q.id,
+            difficulty: q.difficulty,
+            category: q.category,
+            question: q.question,
+            options: shuffledOpts.map((o) => o.text),
+            correctIndex: shuffledOpts.findIndex((o) => o.isCorrect),
+            fact: q.fact,
+          };
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function stopTimer() {
+        if (state.timerId !== null) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      function startTimer() {
+        stopTimer();
+        state.timerId = setInterval(() => {
+          if (state.isLocked) {
+            stopTimer();
+            return;
+          }
+          if (state.timeLeft <= 1) {
+            state.timeLeft = 0;
+            stopTimer();
+            commitAnswer(null, true);
+            return;
+          }
+          state.timeLeft -= 1;
+          if (state.timeLeft <= 4) {
+            sound.playTick();
+          }
+          updateTimerDOM();
+        }, 1000);
+      }
+
+      function updateTimerDOM() {
+        const ring = document.getElementById('timer-ring-progress');
+        const text = document.getElementById('timer-seconds');
+        const status = document.getElementById('timer-status');
+        const linear = document.getElementById('linear-timer-bar');
+        if (!ring || !text || !status || !linear) return;
+
+        const radius = 22;
+        const circumference = 2 * Math.PI * radius;
+        const progress = Math.max(0, Math.min(1, state.timeLeft / QUESTION_DURATION));
+        ring.style.strokeDashoffset = String(circumference * (1 - progress));
+
+        const isUrgent = !state.isLocked && state.timeLeft <= 5 && state.timeLeft > 0;
+        const isCrit = state.timedOut || (!state.isLocked && state.timeLeft === 0);
+
+        let stroke = '#10B981';
+        let color = '#F1F5F9';
+        let label = 'Clock Running';
+
+        if (isCrit) {
+          stroke = '#EF4444';
+          color = '#FB7185';
+          label = 'Time Expired';
+        } else if (state.isLocked) {
+          stroke = '#64748B';
+          color = '#CBD5E1';
+          label = 'Locked In';
+        } else if (isUrgent) {
+          stroke = '#F59E0B';
+          color = '#FBBF24';
+          label = 'Final Seconds';
+        }
+
+        ring.setAttribute('stroke', stroke);
+        text.textContent = `${state.timeLeft}s`;
+        text.style.color = color;
+        status.textContent = label;
+        status.style.color = color;
+
+        linear.style.transform = `scaleX(${progress})`;
+        linear.style.backgroundColor = isCrit ? '#F43F5E' : isUrgent ? '#FBBF24' : '#10B981';
+      }
+
+      function startNewRound(diff) {
+        stopTimer();
+        sound.playStart();
+        state.difficulty = diff;
+        state.questions = buildRoundQuestions(diff);
+        state.currentIndex = 0;
+        state.timeLeft = QUESTION_DURATION;
+        state.selectedOption = null;
+        state.timedOut = false;
+        state.isLocked = false;
+        state.score = 0;
+        state.streak = 0;
+        state.bestStreak = 0;
+        state.records = [];
+        state.screen = 'PLAYING';
+        render();
+        startTimer();
+      }
+
+      function commitAnswer(optionIndex, didTimeout) {
+        if (state.isLocked) return;
+        stopTimer();
+
+        const q = state.questions[state.currentIndex];
+        const cfg = DIFFICULTY_CONFIGS[state.difficulty];
+        const isCorrect = !didTimeout && optionIndex === q.correctIndex;
+        const timeSpent = didTimeout ? QUESTION_DURATION : Math.max(1, QUESTION_DURATION - state.timeLeft);
+        const pointsEarned = isCorrect ? cfg.basePoints + state.timeLeft * cfg.speedBonusMultiplier : 0;
+
+        if (isCorrect) {
+          sound.playCorrect();
+          state.score += pointsEarned;
+          state.streak += 1;
+          state.bestStreak = Math.max(state.bestStreak, state.streak);
+        } else {
+          sound.playWrong();
+          state.streak = 0;
+        }
+
+        state.selectedOption = optionIndex;
+        state.timedOut = didTimeout;
+        state.isLocked = true;
+
+        state.records.push({
+          questionId: q.id,
+          question: q.question,
+          selectedIndex: optionIndex,
+          correctIndex: q.correctIndex,
+          options: q.options,
+          isCorrect,
+          timedOut: didTimeout,
+          timeSpent,
+          pointsEarned,
+          fact: q.fact,
+        });
+
+        render();
+      }
+
+      function nextQuestion() {
+        if (!state.isLocked) return;
+        if (state.currentIndex + 1 >= state.questions.length) {
+          const correctCount = state.records.filter((r) => r.isCorrect).length;
+          sound.playRoundComplete(correctCount >= 6);
+          saveHighScore(state.difficulty, state.score);
+          state.shareStatus = 'idle';
+          state.screen = 'ROUND_SUMMARY';
+          render();
+          return;
+        }
+
+        state.currentIndex += 1;
+        state.timeLeft = QUESTION_DURATION;
+        state.selectedOption = null;
+        state.timedOut = false;
+        state.isLocked = false;
+        render();
+        startTimer();
+      }
+
+      function getRank(correctCount) {
+        if (correctCount >= 9) return { title: 'Ballon d’Or Winner', summary: 'World-class football IQ. You dominated every phase of the pitch.' };
+        if (correctCount >= 7) return { title: 'Champions League Captain', summary: 'Sharp tactical recall and strong composure under the 15-second clock.' };
+        if (correctCount >= 5) return { title: 'First Team Regular', summary: 'Solid matchday performance with room to sharpen a few deep trivia calls.' };
+        if (correctCount >= 3) return { title: 'Academy Prospect', summary: 'Promising flashes of knowledge—run another round to build momentum.' };
+        return { title: 'Sunday League', summary: 'Tough fixture under the floodlights. Shake it off and go again.' };
+      }
+
+      async function handleShareScore() {
+        const cfg = DIFFICULTY_CONFIGS[state.difficulty];
+        const correctCount = state.records.filter((r) => r.isCorrect).length;
+        const total = state.records.length || QUESTIONS_PER_ROUND;
+        const accuracy = Math.round((correctCount / total) * 100);
+        const rank = getRank(correctCount);
+        const grid = state.records.map((r) => (r.isCorrect ? '🟩' : '🟥')).join('');
+        const text = `Football Master Quiz (${cfg.label})\nScore: ${state.score} pts · ${correctCount}/${total} (${accuracy}%)\nRank: ${rank.title}\n${grid}`;
+
+        if (navigator.share) {
+          try {
+            await navigator.share({ title: 'Football Master Quiz Score', text });
+            state.shareStatus = 'shared';
+            render();
+            setTimeout(() => { state.shareStatus = 'idle'; if (state.screen === 'ROUND_SUMMARY') render(); }, 2500);
+            return;
+          } catch {}
+        }
+
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            document.body.removeChild(ta);
+          }
+          state.shareStatus = 'copied';
+          render();
+          setTimeout(() => { state.shareStatus = 'idle'; if (state.screen === 'ROUND_SUMMARY') render(); }, 2500);
+        } catch {}
+      }
+
+      function updateHeaderNav() {
+        document.querySelectorAll('.header-nav button').forEach((btn) => {
+          btn.className = '';
+          const nav = btn.dataset.nav;
+          if (state.screen === 'TITLE_MENU' && nav === 'lobby') btn.className = 'is-active-white';
+          if (state.screen === 'PLAYING' && nav === state.difficulty) {
+            btn.className = nav === 'easy' ? 'is-active-emerald' : nav === 'legend' ? 'is-active-amber' : 'is-active-rose';
+          }
+        });
+        const iconEl = document.getElementById('mute-icon');
+        const labelEl = document.getElementById('mute-label');
+        if (iconEl) iconEl.innerHTML = sound.muted ? ICONS.volumeOff : ICONS.volumeOn;
+        if (labelEl) labelEl.textContent = sound.muted ? 'Sound Off' : 'Sound On';
+      }
+
+      function renderStartScreen() {
+        const cfg = DIFFICULTY_CONFIGS[state.difficulty];
+        const maxPts = (cfg.basePoints + cfg.speedBonusMultiplier * QUESTION_DURATION) * QUESTIONS_PER_ROUND;
+
+        const cardsHtml = ['easy', 'legend', 'impossible'].map((key) => {
+          const c = DIFFICULTY_CONFIGS[key];
+          const isSel = state.difficulty === key;
+          const selClass = isSel ? `selected-${key}` : '';
+          return `
+            <button type="button" class="diff-card ${selClass}" data-select-diff="${key}" aria-pressed="${isSel}">
+              <div>
+                <div class="diff-card__top">
+                  <div class="diff-card__title-wrap">
+                    ${ICONS[key]}
+                    <span class="diff-card__title">${c.label}</span>
+                  </div>
+                  ${isSel ? '<span class="diff-card__selected">Selected</span>' : ''}
+                </div>
+                <p class="diff-card__sub">${c.subtitle}</p>
+                <p class="diff-card__desc">${c.description}</p>
+              </div>
+              <div class="diff-card__foot font-mono-tabular">
+                <span>${c.basePoints} pts/correct</span>
+                <span style="color:#CBD5E1">Best: ${state.highScores[key] || 0}</span>
+              </div>
+            </button>
+          `;
+        }).join('');
+
+        return `
+          <div class="container">
+            <section class="hero-card">
+              <div class="hero-pitch-lines" aria-hidden="true"></div>
+              <div class="hero-content">
+                <div class="hero-meta">
+                  <span>10 Questions Per Round</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>15-Second Shot Clock</span>
+                  <span class="sep" aria-hidden="true">·</span>
+                  <span>Speed Bonus Scoring</span>
+                </div>
+                <h1 class="hero-title">Football Master Quiz</h1>
+                <p class="hero-desc">Pick your match tier, beat the 15-second clock on every question, and climb the scoreboard from club basics to deep World Cup lore.</p>
+              </div>
+            </section>
+
+            <section class="section-head">
+              <h2>Choose Difficulty Level</h2>
+              <p>Higher tiers award more base points and bigger time bonuses</p>
+            </section>
+
+            <div class="difficulty-grid">${cardsHtml}</div>
+
+            <div class="launch-bar">
+              <div>
+                <p class="launch-bar__title">Ready for Kickoff · ${cfg.label}</p>
+                <p class="launch-bar__sub">10 shuffled questions · Up to ${maxPts} max points</p>
+              </div>
+              <button type="button" id="start-quiz-btn" class="btn-primary">
+                ${ICONS.play}
+                <span>Start Quiz</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderQuizArena() {
+        const cfg = DIFFICULTY_CONFIGS[state.difficulty];
+        const q = state.questions[state.currentIndex];
+        const total = state.questions.length;
+        const correctCount = state.records.filter((r) => r.isCorrect).length;
+        const lastRec = state.isLocked ? state.records[state.records.length - 1] : null;
+
+        const radius = 22;
+        const circumference = 2 * Math.PI * radius;
+        const progress = Math.max(0, Math.min(1, state.timeLeft / QUESTION_DURATION));
+        const offset = circumference * (1 - progress);
+        const isUrgent = !state.isLocked && state.timeLeft <= 5 && state.timeLeft > 0;
+        const isCrit = state.timedOut || (!state.isLocked && state.timeLeft === 0);
+        const ringColor = isCrit ? '#EF4444' : state.isLocked ? '#64748B' : isUrgent ? '#F59E0B' : '#10B981';
+        const timerTextColor = isCrit ? '#FB7185' : state.isLocked ? '#CBD5E1' : isUrgent ? '#FBBF24' : '#F1F5F9';
+        const timerStatusText = isCrit ? 'Time Expired' : state.isLocked ? 'Locked In' : isUrgent ? 'Final Seconds' : 'Clock Running';
+
+        const segmentsHtml = state.questions.map((item, idx) => {
+          const r = state.records[idx];
+          let cls = '';
+          if (r) cls = r.isCorrect ? 'correct' : 'wrong';
+          else if (idx === state.currentIndex) cls = 'current';
+          return `<div class="progress-seg ${cls}"></div>`;
+        }).join('');
+
+        const optionsHtml = q.options.map((optText, idx) => {
+          const isRight = idx === q.correctIndex;
+          const isPick = idx === state.selectedOption;
+          let cls = '';
+          let statusHtml = '';
+
+          if (state.isLocked) {
+            if (isRight) {
+              cls = 'is-correct';
+              statusHtml = `<span class="option-status text-emerald">${ICONS.checkCircle}<span>${isPick ? 'Correct' : 'Correct Answer'}</span></span>`;
+            } else if (isPick) {
+              cls = 'is-wrong';
+              statusHtml = `<span class="option-status text-rose">${ICONS.xCircle}<span>Incorrect</span></span>`;
+            } else {
+              cls = 'is-dimmed';
+            }
+          }
+
+          return `
+            <button type="button" class="option-btn ${cls}" data-option-idx="${idx}" ${state.isLocked ? 'disabled' : ''}>
+              <div class="option-btn__left">
+                <span class="option-key font-mono-tabular">${OPTION_LETTERS[idx]}</span>
+                <span class="option-text">${escapeHtml(optText)}</span>
+              </div>
+              ${statusHtml}
+            </button>
+          `;
+        }).join('');
+
+        const feedbackHtml = lastRec ? `
+          <div class="feedback-box">
+            <div class="feedback-box__head">
+              <span class="${lastRec.isCorrect ? 'text-emerald' : 'text-rose'}" style="font-size:0.875rem;font-weight:700;">
+                ${lastRec.isCorrect ? `Goal! +${lastRec.pointsEarned} pts` : lastRec.timedOut ? 'Time Up · 0 pts' : 'Missed · 0 pts'}
+              </span>
+              <span class="font-mono-tabular text-muted" style="font-size:0.75rem;">
+                ${lastRec.timedOut ? '15s elapsed' : `Answered in ${lastRec.timeSpent}s`}
+              </span>
+            </div>
+            <p class="feedback-box__fact">${escapeHtml(q.fact)}</p>
+            <div class="feedback-box__actions">
+              <button type="button" id="next-question-btn" class="btn-primary">
+                <span>${state.currentIndex + 1 >= total ? 'See Final Score' : 'Next Question'}</span>
+                ${ICONS.arrowRight}
+              </button>
+            </div>
+          </div>
+        ` : '';
+
+        return `
+          <div class="container">
+            <div class="hud-bar">
+              <div class="hud-metrics">
+                <div>
+                  <span class="hud-label">Difficulty</span>
+                  <span class="font-display hud-val">${cfg.label}</span>
+                </div>
+                <div class="hud-divider" aria-hidden="true"></div>
+                <div>
+                  <span class="hud-label">Question</span>
+                  <span class="font-mono-tabular hud-val">${String(state.currentIndex + 1).padStart(2, '0')}<span class="text-dim">/${total}</span></span>
+                </div>
+                <div class="hud-divider" aria-hidden="true"></div>
+                <div>
+                  <span class="hud-label">Live Score</span>
+                  <span class="font-mono-tabular hud-val text-emerald">${state.score}</span>
+                </div>
+                <div class="hud-divider" aria-hidden="true"></div>
+                <div>
+                  <span class="hud-label">Streak</span>
+                  <span class="font-mono-tabular hud-val text-amber" style="display:inline-flex;align-items:center;gap:0.25rem;">${ICONS.flame}${state.streak}</span>
+                </div>
+              </div>
+
+              <div class="timer-wrap" role="timer" aria-live="polite">
+                <div class="timer-ring-box">
+                  <svg viewBox="0 0 56 56" aria-hidden="true">
+                    <circle cx="28" cy="28" r="${radius}" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="4" />
+                    <circle id="timer-ring-progress" cx="28" cy="28" r="${radius}" fill="none" stroke="${ringColor}" stroke-width="4" stroke-linecap="round" stroke-dasharray="${circumference}" stroke-dashoffset="${offset}" style="transition: stroke-dashoffset 300ms ease-out, stroke 200ms ease;" />
+                  </svg>
+                  <span id="timer-seconds" class="font-mono-tabular timer-seconds" style="color:${timerTextColor}">${state.timeLeft}s</span>
+                </div>
+                <div class="timer-meta">
+                  <span style="font-size:0.75rem;font-weight:500;color:#94A3B8;">Shot Clock</span>
+                  <span id="timer-status" style="font-size:0.75rem;font-weight:600;color:${timerTextColor}">${timerStatusText}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="progress-strip" aria-label="Question ${state.currentIndex + 1} of ${total}">${segmentsHtml}</div>
+
+            <div class="arena-grid">
+              <div class="question-card">
+                <div class="question-meta">
+                  <span>${escapeHtml(q.category)}</span>
+                  <span class="font-mono-tabular">Correct: ${correctCount}/${state.records.length}</span>
+                </div>
+                <h2 class="question-title">${escapeHtml(q.question)}</h2>
+                <div class="linear-timer">
+                  <div id="linear-timer-bar" class="linear-timer__bar" style="transform:scaleX(${progress});background-color:${isCrit ? '#F43F5E' : isUrgent ? '#FBBF24' : '#10B981'}"></div>
+                </div>
+                <div class="options-list">${optionsHtml}</div>
+                ${feedbackHtml}
+              </div>
+
+              <aside class="sidebar-card">
+                <h3>Match Summary</h3>
+                <p style="margin-top:0.25rem;font-size:0.75rem;color:#94A3B8;">Answer faster to earn up to ${cfg.speedBonusMultiplier * QUESTION_DURATION} bonus points per question.</p>
+                <dl class="sidebar-list">
+                  <div class="sidebar-row"><dt class="text-muted">Base Points</dt><dd class="font-mono-tabular" style="font-weight:600;">+${cfg.basePoints}</dd></div>
+                  <div class="sidebar-row"><dt class="text-muted">Speed Bonus</dt><dd class="font-mono-tabular text-emerald" style="font-weight:600;">+${cfg.speedBonusMultiplier}/sec left</dd></div>
+                  <div class="sidebar-row"><dt class="text-muted">Best Streak</dt><dd class="font-mono-tabular text-amber" style="font-weight:600;">${state.bestStreak}</dd></div>
+                </dl>
+                <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid rgba(255,255,255,0.07);">
+                  <p style="font-size:0.75rem;font-weight:500;color:#94A3B8;">Keyboard Shortcuts</p>
+                  <p style="margin-top:0.25rem;font-size:0.75rem;color:#64748B;">Press 1–4 or A–D to answer · Enter for next question</p>
+                </div>
+              </aside>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderResultsScreen() {
+        const cfg = DIFFICULTY_CONFIGS[state.difficulty];
+        const correctCount = state.records.filter((r) => r.isCorrect).length;
+        const total = state.records.length || QUESTIONS_PER_ROUND;
+        const accuracy = Math.round((correctCount / total) * 100);
+        const avgTime = state.records.length ? (state.records.reduce((s, r) => s + r.timeSpent, 0) / state.records.length).toFixed(1) : '0.0';
+        const rank = getRank(correctCount);
+        const bestForTier = Math.max(state.highScores[state.difficulty] || 0, state.score);
+        const isRecord = state.score > 0 && state.score >= bestForTier;
+
+        const breakdownHtml = state.records.map((rec, idx) => `
+          <div class="breakdown-item">
+            <div style="display:flex;align-items:flex-start;gap:0.75rem;">
+              <div style="margin-top:2px;flex-shrink:0;">${rec.isCorrect ? ICONS.checkCircle : ICONS.xCircle}</div>
+              <div>
+                <p style="font-size:0.9375rem;font-weight:600;color:#fff;">
+                  <span class="font-mono-tabular text-dim" style="margin-right:0.5rem;">${String(idx + 1).padStart(2, '0')}.</span>${escapeHtml(rec.question)}
+                </p>
+                <div style="margin-top:0.5rem;display:flex;flex-wrap:wrap;gap:0.25rem 1rem;font-size:0.8125rem;">
+                  <span class="text-emerald">Answer: ${escapeHtml(rec.options[rec.correctIndex])}</span>
+                  ${!rec.isCorrect ? `<span class="text-rose">${rec.timedOut ? 'Timed out' : `Your pick: ${rec.selectedIndex !== null ? escapeHtml(rec.options[rec.selectedIndex]) : 'None'}`}</span>` : ''}
+                </div>
+              </div>
+            </div>
+            <span class="font-mono-tabular ${rec.isCorrect ? 'text-emerald' : 'text-dim'}" style="font-size:0.875rem;font-weight:700;flex-shrink:0;">+${rec.pointsEarned}</span>
+          </div>
+        `).join('');
+
+        const shareBtnInner = state.shareStatus !== 'idle'
+          ? `${ICONS.check}<span class="text-emerald">${state.shareStatus === 'shared' ? 'Score Shared' : 'Score Copied'}</span>`
+          : `${ICONS.share}<span>Share Score</span>`;
+
+        return `
+          <div class="container">
+            <section class="results-card">
+              <div class="results-top">
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.25rem 0.75rem;font-size:0.8125rem;font-weight:500;color:#94A3B8;">
+                    <span>Full Time</span>
+                    <span aria-hidden="true">·</span>
+                    <span style="color:#E2E8F0;">${cfg.label}</span>
+                    ${isRecord ? '<span aria-hidden="true">·</span><span class="text-amber" style="font-weight:600;">Personal Best</span>' : ''}
+                  </div>
+                  <h1 class="font-display" style="margin-top:0.5rem;font-size:2.75rem;font-weight:800;line-height:1.05;color:#fff;">${rank.title}</h1>
+                  <p style="margin-top:0.5rem;max-width:34rem;font-size:0.9375rem;line-height:1.6;color:#CBD5E1;">${rank.summary}</p>
+                </div>
+
+                <div class="results-score-box">
+                  ${ICONS.trophyBig}
+                  <div>
+                    <span style="display:block;font-size:0.75rem;font-weight:500;color:#94A3B8;">Final Score</span>
+                    <span class="font-mono-tabular text-emerald" style="font-size:2.25rem;font-weight:700;line-height:1;">${state.score}</span>
+                  </div>
+                </div>
+              </div>
+
+              <dl class="stats-grid">
+                <div>
+                  <dt class="text-muted" style="font-size:0.75rem;font-weight:500;">Accuracy</dt>
+                  <dd class="font-mono-tabular" style="margin-top:0.25rem;font-size:1.5rem;font-weight:700;color:#fff;">${correctCount}/${total} <span class="text-muted" style="font-size:0.875rem;font-weight:500;">(${accuracy}%)</span></dd>
+                </div>
+                <div>
+                  <dt class="text-muted" style="font-size:0.75rem;font-weight:500;">Best Streak</dt>
+                  <dd class="font-mono-tabular text-amber" style="margin-top:0.25rem;font-size:1.5rem;font-weight:700;">${state.bestStreak}</dd>
+                </div>
+                <div>
+                  <dt class="text-muted" style="font-size:0.75rem;font-weight:500;">Avg. Time</dt>
+                  <dd class="font-mono-tabular" style="margin-top:0.25rem;font-size:1.5rem;font-weight:700;color:#fff;">${avgTime}s</dd>
+                </div>
+                <div>
+                  <dt class="text-muted" style="font-size:0.75rem;font-weight:500;">Tier Best</dt>
+                  <dd class="font-mono-tabular" style="margin-top:0.25rem;font-size:1.5rem;font-weight:700;color:#E2E8F0;">${bestForTier}</dd>
+                </div>
+              </dl>
+
+              <div class="actions-row">
+                <button type="button" id="play-again-btn" class="btn-primary">${ICONS.replay}<span>Play Again</span></button>
+                <button type="button" id="share-score-btn" class="btn-secondary">${shareBtnInner}</button>
+                <button type="button" id="change-diff-btn" class="btn-ghost">${ICONS.sliders}<span>Change Difficulty</span></button>
+              </div>
+            </section>
+
+            <section style="margin-top:2rem;">
+              <h2 class="font-display" style="font-size:1.5rem;font-weight:700;color:#fff;">Match Breakdown</h2>
+              <div class="breakdown-list">${breakdownHtml}</div>
+            </section>
+          </div>
+        `;
+      }
+
+      function render() {
+        const stage = document.getElementById('app-stage');
+        updateHeaderNav();
+
+        if (state.screen === 'TITLE_MENU') {
+          stage.innerHTML = renderStartScreen();
+          stage.querySelectorAll('[data-select-diff]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.difficulty = btn.dataset.selectDiff;
+              render();
+            });
+          });
+          document.getElementById('start-quiz-btn')?.addEventListener('click', () => {
+            startNewRound(state.difficulty);
+          });
+        } else if (state.screen === 'PLAYING') {
+          stage.innerHTML = renderQuizArena();
+          stage.querySelectorAll('[data-option-idx]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              commitAnswer(Number(btn.dataset.optionIdx), false);
+            });
+          });
+          document.getElementById('next-question-btn')?.addEventListener('click', nextQuestion);
+        } else if (state.screen === 'ROUND_SUMMARY') {
+          stage.innerHTML = renderResultsScreen();
+          document.getElementById('play-again-btn')?.addEventListener('click', () => startNewRound(state.difficulty));
+          document.getElementById('share-score-btn')?.addEventListener('click', handleShareScore);
+          document.getElementById('change-diff-btn')?.addEventListener('click', () => {
+            state.screen = 'TITLE_MENU';
+            render();
+          });
+        }
+      }
+
+      // Wire Global Controls & Keyboard Shortcuts
+      sound.init();
+
+      document.getElementById('brand-home-btn').addEventListener('click', () => {
+        stopTimer();
+        state.screen = 'TITLE_MENU';
+        render();
+      });
+
+      document.querySelectorAll('.header-nav button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nav = btn.dataset.nav;
+          if (nav === 'lobby') {
+            stopTimer();
+            state.screen = 'TITLE_MENU';
+            render();
+          } else {
+            startNewRound(nav);
+          }
+        });
+      });
+
+      document.getElementById('mute-toggle-btn').addEventListener('click', () => {
+        sound.setMuted(!sound.muted);
+        updateHeaderNav();
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (state.screen !== 'PLAYING') return;
+        const keyMap = { '1': 0, '2': 1, '3': 2, '4': 3, a: 0, b: 1, c: 2, d: 3 };
+        const k = e.key.toLowerCase();
+        if (!state.isLocked && k in keyMap) {
+          e.preventDefault();
+          commitAnswer(keyMap[k], false);
+        } else if (state.isLocked && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          nextQuestion();
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
